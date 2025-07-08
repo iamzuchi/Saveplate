@@ -59,6 +59,7 @@ model User {
   vehicleType    String?
   emailVerified      DateTime?
   image              String?
+  donations       Donation[]
 
   accounts       Account[]
   sessions       Session[]
@@ -87,4 +88,17 @@ model PasswordResetToken {
   identifier String   // usually email
   token     String   @unique
   expires   DateTime
+}
+
+model Donation {
+  id          String   @id @default(cuid())
+  title       String
+  imageUrl    String
+  category    String
+  expiresAt   DateTime
+  pickupLat   Float
+  pickupLng   Float
+  donor       User     @relation(fields: [donorId], references: [id])
+  donorId     String
+  createdAt   DateTime @default(now())
 }

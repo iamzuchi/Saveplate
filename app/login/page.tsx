@@ -15,14 +15,9 @@ export default function LoginPage() {
     const res = await signIn("credentials", {
       email,
       password,
-      redirect: false,
+      redirect: true,
+      callbackUrl: "/dashboard",
     })
-
-    if (res?.ok) {
-      router.push("/dashboard")
-    } else {
-      alert("Invalid credentials")
-    }
   }
 
   const handleGoogleLogin = () => {

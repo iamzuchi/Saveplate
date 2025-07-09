@@ -61,7 +61,7 @@ export function Sidebar({ open, setOpenAction }: SidebarProps) {
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Link href="/donations" className="w-full">
+            <Link href="/dashboard/donations" className="w-full">
               <Button
                 variant="ghost"
                 className="flex items-center justify-start w-full text-white hover:bg-white hover:text-black hover:border hover:border-white"
@@ -91,7 +91,7 @@ export function Sidebar({ open, setOpenAction }: SidebarProps) {
                 (item) => (
                   <Link
                     key={item}
-                    href={`/donations?category=${encodeURIComponent(item)}`}
+                    href={`/dashboard/donations?category=${encodeURIComponent(item)}`}
                   >
                     <Button
                       variant="ghost"
@@ -106,7 +106,7 @@ export function Sidebar({ open, setOpenAction }: SidebarProps) {
           )}
         </div>
 
-        <Link href="/drivers">
+        <Link href="/dashboard/drivers">
           <Button
             variant="ghost"
             className="justify-start text-white w-full hover:bg-white hover:text-black hover:border hover:border-white"

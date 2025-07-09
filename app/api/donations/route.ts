@@ -12,22 +12,34 @@ export async function POST(req: Request) {
 
   const body = await req.json();
 
-  const { title, imageUrl, category, expiresAt, pickupLat, pickupLng } = body;
-
-  const donation = await prisma.donation.create({
+  await prisma.donation.create({
     data: {
-      title,
-      imageUrl,
-      category,
-      expiresAt: new Date(expiresAt),
-      pickupLat,
-      pickupLng,
-      donorId: session.user.id!, // donorId is always defined for authorized users
+      title: body.title,
+      description: body.description || "",
+      category: body.category,
+      expiryDate: new Date(body.expiryDate),
+      pickupLat: body.pickupLat,
+      pickupLng: body.pickupLng,
+      itemSize: body.itemSize,
+      image: body.image,
+      donor: {
+        connect: { id: session.user.id! }, // Ensure the donorId matches the session user
+      },
     },
   });
 
-  return NextResponse.json(donation, { status: 201 });
+  const donations = await prisma.donation.findMany({
+    include: {
+      donor: {
+        select: { name: true, restaurantAddress: true },
+      },
+    },
+  });
+
+  return NextResponse.json(donations, { status: 201 });
 }
+
+
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -36,7 +48,7 @@ export async function GET(req: Request) {
 
   const donations = await prisma.donation.findMany({
     where: {
-      expiresAt: { gt: new Date() },
+      expiryDate: { gt: new Date() },
     },
   });
 

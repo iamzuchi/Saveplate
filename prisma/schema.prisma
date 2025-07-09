@@ -60,6 +60,7 @@ model User {
   emailVerified      DateTime?
   image              String?
   donations       Donation[]
+  ratings         Rating[]
 
   accounts       Account[]
   sessions       Session[]
@@ -91,14 +92,27 @@ model PasswordResetToken {
 }
 
 model Donation {
-  id          String   @id @default(cuid())
-  title       String
-  imageUrl    String
-  category    String
-  expiresAt   DateTime
-  pickupLat   Float
-  pickupLng   Float
-  donor       User     @relation(fields: [donorId], references: [id])
-  donorId     String
-  createdAt   DateTime @default(now())
+  id             String   @id @default(cuid())
+  title          String
+  image          String
+  description    String
+  category       String
+  expiryDate     DateTime
+  pickupLat      Float
+  pickupLng      Float
+  donorId        String
+  donor          User      @relation(fields: [donorId], references: [id])
+  itemSize       String
+  ratings         Rating[]
+  createdAt      DateTime @default(now())
+}
+
+model Rating {
+  id         String   @id @default(cuid())
+  value      Int
+  donation   Donation @relation(fields: [donationId], references: [id])
+  donationId String
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  createdAt  DateTime @default(now())
 }

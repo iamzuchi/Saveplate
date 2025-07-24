@@ -15,18 +15,18 @@ datasource db {
 }
 
 model Account {
-  id                 String  @id @default(cuid())
-  userId             String
-  type               String
-  provider           String
-  providerAccountId  String
-  refresh_token      String? 
-  access_token       String? 
-  expires_at         Int?
-  token_type         String?
-  scope              String?
-  id_token           String?
-  session_state      String?
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
 
   user User @relation(fields: [userId], references: [id])
 
@@ -43,30 +43,33 @@ model Session {
 }
 
 model User {
-  id             String   @id @default(cuid())
-  name           String
-  email          String   @unique
-  password       String?
-  role           Role  @default(RECEIVER)   // 'donor', 'receiver', 'driver'
-  phoneNumber    String?
-  age            Int?
-  restaurantName String?
+  id                String     @id @default(cuid())
+  name              String
+  email             String     @unique
+  password          String?
+  role              Role       @default(RECEIVER) // 'donor', 'receiver', 'driver' 
+  address           String?
+  phoneNumber       String?
+  age               Int?
+  restaurantName    String?
   restaurantAddress String?
-  location       String?
-  vehicleName    String?
-  licensePlate   String?
-  driverImage    String?
-  vehicleType    String?
-  emailVerified      DateTime?
-  image              String?
-  donations       Donation[]
-  ratings         Rating[]
+  location          String?
+  vehicleName       String?
+  licensePlate      String?
+  driverImage       String?
+  vehicleType       String?
+  emailVerified     DateTime?
+  image             String?
+  donations         Donation[]
+  ratings           Rating[]
+  pickupsRequested  Pickup[]   @relation("Requester")
+  pickupsAssigned   Pickup[]   @relation("Driver")
 
-  accounts       Account[]
-  sessions       Session[]
+  accounts Account[]
+  sessions Session[]
 
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model VerificationToken {
@@ -85,26 +88,27 @@ enum Role {
 }
 
 model PasswordResetToken {
-  id        String   @id @default(cuid())
-  identifier String   // usually email
-  token     String   @unique
-  expires   DateTime
+  id         String   @id @default(cuid())
+  identifier String // usually email
+  token      String   @unique
+  expires    DateTime
 }
 
 model Donation {
-  id             String   @id @default(cuid())
-  title          String
-  image          String
-  description    String
-  category       String
-  expiryDate     DateTime
-  pickupLat      Float
-  pickupLng      Float
-  donorId        String
-  donor          User      @relation(fields: [donorId], references: [id])
-  itemSize       String
-  ratings         Rating[]
-  createdAt      DateTime @default(now())
+  id          String   @id @default(cuid())
+  title       String
+  image       String
+  description String
+  category    String
+  expiryDate  DateTime
+  pickupLat   Float
+  pickupLng   Float
+  donorId     String
+  donor       User     @relation(fields: [donorId], references: [id])
+  itemSize    String
+  ratings     Rating[]
+  pickups     Pickup[] 
+  createdAt   DateTime @default(now())
 }
 
 model Rating {
@@ -115,4 +119,46 @@ model Rating {
   user       User     @relation(fields: [userId], references: [id])
   userId     String
   createdAt  DateTime @default(now())
+
+  @@unique([donationId, userId]) // Prevent multiple ratings per user per donation
+}
+
+model Pickup {
+  id          String   @id @default(cuid())
+  donation    Donation @relation(fields: [donationId], references: [id])
+  donationId  String
+  requester   User     @relation("Requester", fields: [requesterId], references: [id])
+  requesterId String
+  driver      User?    @relation("Driver", fields: [driverId], references: [id])
+  driverId    String?
+  status      PickupStatus    // Pending, Assigned, Picked, Delivered
+  pickedAt      DateTime?
+  deliveredAt   DateTime?
+  price         Float?  @default(0)
+  distanceKm    Float?
+  payment   Payment[]
+  paymentStatus  PayStatus @default(Pending)
+  createdAt     DateTime @default(now())
+}
+
+model Payment {
+  id        String   @id @default(cuid())
+  amount    Float
+  status    String
+  pickup    Pickup   @relation(fields: [pickupId], references: [id])
+  pickupId  String
+}
+
+enum PickupStatus {
+  Pending
+  Assigned
+  Picked
+  Delivered
+  Cancelled // ← Example of a new value
+}
+
+enum PayStatus {
+  Pending
+  Paid 
+  Failed
 }

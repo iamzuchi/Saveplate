@@ -1,103 +1,99 @@
+"use client";
+
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { MapPin } from "lucide-react";
+import { Navbar } from "@/components/navbar";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className=" mt-0 pt-0">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <Navbar />
+      {/* Hero Section */}
+      <section className="bg-orange-50 py-20 px-6 text-center space-y-6">
+        <h1 className="text-4xl font-bold max-w-3xl mx-auto">
+          Together, We Can <span className="text-orange-400">End Food <br /> Waste</span> and <span className="text-orange-400">Fight Hunger</span>
+        </h1> 
+        <p className="text-gray-700 max-w-xl mx-auto">
+          Good food gets wasted while many people go hungry. Save A Plate connects donors, drivers, and communities to rescue and deliver surplus food safely and fast.
+        </p>
+        <span className="border border-r-black-500 rounded-2xl m-4 p-2 pr-1">
+          <MapPin className="inline-block w-5 h-5 bg-black-500" />
+          <input
+            type="text"
+            placeholder="Enter your location"
+            className="border-none border-gray-300 rounded-md p-2"
+          />
+          <Button className="bg-orange-400 text-white rounded-2xl">Donate Now</Button>
+        </span>
+        <div className="flex justify-center mt-10">
+          <Image src="/Frame.png" alt="Food" width={800} height={300} />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* About Section */}
+      <section className="py-20 px-6 text-center space-y-8">
+        <div className="flex flex-wrap justify-center gap-8">
+          <Image src="/about1.png" alt="Share Meal" width={180} height={180} />
+          <Image src="/about2.png" alt="Fight Hunger" width={180} height={180} />
+        </div>
+        <h2 className="text-3xl font-bold text-orange-400">ABOUT US</h2>
+        <p className="text-gray-600 max-w-2xl mx-auto">
+          Save A Plate is a tech-powered platform that connects food donors, volunteer drivers, and communities in need. We recover surplus food and deliver it safely and quickly to reduce waste and fight hunger one plate at a time
+        </p>
+        <Button className="bg-orange-500 text-white">EXPLORE MORE</Button>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-20 px-6 text-center space-y-10">
+        <h2 className="text-3xl font-bold">Watch How Save A Plate Works</h2>
+        <div className="flex justify-center">
+          <div className="border-4 border-orange-500 rounded-lg overflow-hidden">
+            <Image src="/how-it-works.png" alt="How it works" width={800} height={400} />
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20 px-6 bg-orange-50 text-center space-y-8">
+        <h2 className="text-3xl font-bold">A Wide Range of Save A Plate Services</h2>
+        <div className="flex justify-center">
+          <div className="bg-orange-500 text-white rounded-xl p-6 space-y-4">
+            <h3 className="text-2xl font-semibold">Food Rescue & Distribution</h3>
+            <p>
+              Connecting donors with community centers and food banks to redirect surplus meals and prevent waste.
+            </p>
+            <Button variant="outline" className="text-orange-500 border-white">View Services</Button>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 px-6 text-center space-y-10">
+        <h2 className="text-3xl font-bold">Frequently Asked Questions</h2>
+        <div className="space-y-6 max-w-2xl mx-auto text-left">
+          <div>
+            <h4 className="font-semibold text-lg">How does Save A Plate work?</h4>
+            <p className="text-gray-600">We partner with donors and redistribute surplus meals to people facing food insecurity through verified community partners.</p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-lg">How can I become a donor?</h4>
+            <p className="text-gray-600">Click "Donate Now" and sign up to start donating food through our platform in a few easy steps.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12 px-6 space-y-8 text-center">
+        <Image src="/logo.png" alt="Logo" width={80} height={80} className="mx-auto" />
+        <div className="space-y-4">
+          <p>Address: 123 Community Street, Food City</p>
+          <p>Email: contact@saveaplate.com | Phone: +234 800 123 4567</p>
+        </div>
+        <Button className="bg-orange-500 text-white">Donate Now</Button>
+        <p className="text-gray-400 text-sm">© 2025 Save A Plate. All rights reserved.</p>
       </footer>
-    </div>
+    </main>
   );
 }

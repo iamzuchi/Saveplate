@@ -32,3 +32,25 @@ declare module "next-auth/jwt" {
     image?: string | null
   }
 }
+
+
+export type Pickup = {
+  id: string
+  donationId: string
+  donation: { title: string }
+  requester: { name: string }
+  requesterId: string
+  driver?: { name: string }
+  driverId?: string
+  status: "Pending" | "Assigned" | "Picked" | "Delivered"
+  pickedAt?: string | null
+  deliveredAt?: string | null
+  distanceKm?: number
+  createdAt: string
+}
+
+
+type SelectedDriver = {
+  name: string;
+  address?: string;
+}

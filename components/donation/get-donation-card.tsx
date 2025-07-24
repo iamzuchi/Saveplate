@@ -1,0 +1,105 @@
+"use client"
+
+import { Card, CardContent } from "@/components/ui/card"
+import { useEffect, useState } from "react"
+import axios from "axios"
+import Image from "next/image"
+import { MapPin, Star } from "lucide-react"
+import { InlineRating } from "./inline-rating"
+import { useSession } from "next-auth/react"
+import { Button } from "../ui/button"
+import { toast } from "sonner"
+
+type Donation = {
+  id: string
+  title: string
+  category: string
+  image: string
+  itemSize: string
+  expiryDate: string
+  donor: { restaurantName: string }
+  pickupLat: number
+  pickupLng: number
+  ratings: { value: number }[]
+}
+
+export function DonationCard() {
+  const [donations, setDonations] = useState<Donation[]>([])
+
+  const { data: session } = useSession()
+
+  const handlePickupRequest = async (donationId: string) => {
+  try {
+    await axios.post("/api/pickups", { donationId })
+    toast.success("Pickup requested!")
+  } catch (err) {
+    toast.error("Failed to request pickup.")
+  }
+}
+
+
+  // const hasRated = donations.ratings.some(rating => rating.userId === session?.user.id)
+
+  const fetchDonations = async () => {
+      const res = await axios.get("/api/donations")
+      setDonations(res.data)
+    }
+
+  useEffect(() => {
+    fetchDonations()
+  }, [])
+
+  return (
+    <>
+    {donations.length === 0 && (
+      <p className="text-sm text-gray-600 mb-4">
+        No nearby donations found. Showing all available donations.
+      </p>
+    )}
+
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {donations.map((donation) => (
+        <Card key={donation.id} className="overflow-hidden">
+          <Image src={donation.image} alt={donation.title} width={500} height={300} className="object-cover w-full h-48" />
+          <CardContent className="space-y-2 p-4">
+            <h3 className="font-bold text-lg">{donation.title}</h3>
+            <p className="text-sm text-gray-600">{donation.category} • {donation.itemSize}</p>
+            <p className="text-sm text-gray-600">Donor: {donation.donor.restaurantName}</p>
+            <div className="text-xs text-gray-500 flex items-center gap-1">
+              <MapPin className="w-4 h-4 text-gray-400" />
+              {donation.pickupLat.toFixed(4)}, {donation.pickupLng.toFixed(4)}
+            </div>
+
+            <div className="flex items-center gap-1">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star
+                  key={i}
+                  className={`w-4 h-4 ${i < avgRating(donation.ratings) ? "text-yellow-500" : "text-gray-300"}`}
+                  fill={i < avgRating(donation.ratings) ? "currentColor" : "none"}
+                />
+              ))}
+              <span className="text-xs text-gray-500">({donation.ratings.length})</span>
+            </div>
+            {session?.user && (
+              <InlineRating
+                donationId={donation.id}
+                userId={session.user.id}
+                onRated={() => fetchDonations()}
+              />
+            )}
+            {session?.user?.role === "RECEIVER" && (
+              <Button className="mt-2 w-full bg-orange-500" variant="outline" onClick={()=> handlePickupRequest(donation.id)}>Request Pickup</Button>
+            )}
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  </>  
+  )
+}
+
+function avgRating(ratings: { value: number }[]) {
+  if (!ratings.length) return 0
+  const total = ratings.reduce((sum, r) => sum + r.value, 0)
+  return Math.round(total / ratings.length)
+}

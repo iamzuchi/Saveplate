@@ -17,7 +17,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <div className="flex h-screen">
       <Sidebar open={sidebarOpen} setOpenAction={setSidebarOpen} />
 
-      <div className="flex flex-col flex-1">
+      <div className="flex flex-col flex-1 bg-orange-50">
         <Toaster richColors position="top-right" />
         <Topbar setSidebarOpenAction={setSidebarOpen} />
         <main className="p-6 overflow-auto">{children}</main>

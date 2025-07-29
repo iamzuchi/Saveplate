@@ -114,6 +114,14 @@ export function Sidebar({ open, setOpenAction }: SidebarProps) {
             <Truck className="mr-2 h-5 w-5" /> Logistics
           </Button>
         </Link>
+        <Link href="/dashboard/logistics">
+          <Button
+            variant="ghost"
+            className="justify-start text-white w-full hover:bg-white hover:text-black hover:border hover:border-white"
+          >
+            <Truck className="mr-2 h-5 w-5" /> Logistics
+          </Button>
+        </Link>
       </div>
 
       {/* Logout at the bottom */}

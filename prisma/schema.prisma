@@ -131,6 +131,7 @@ model Pickup {
   requesterId String
   driver      User?    @relation("Driver", fields: [driverId], references: [id])
   driverId    String?
+  assignedDriverId String? // For tracking the driver assigned to the pickup
   status      PickupStatus    // Pending, Assigned, Picked, Delivered
   pickedAt      DateTime?
   deliveredAt   DateTime?

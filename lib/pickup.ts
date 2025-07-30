@@ -4,10 +4,14 @@ export async function getPickupData(pickupId: string) {
   const pickup = await prisma.pickup.findUnique({
     where: { id: pickupId },
     include: {
-      driver: true,
+      driver: {
+        include: {
+          pickupsAssigned: true, 
+        },
+      },
       requester: {
         include: {
-          pickupsRequested: true, // ✅ fixed here
+          pickupsRequested: true, 
         },
       },  
       donation: {
@@ -50,3 +54,6 @@ export async function getPickupData(pickupId: string) {
     distanceDonorToRequester,
   };
 }
+
+
+

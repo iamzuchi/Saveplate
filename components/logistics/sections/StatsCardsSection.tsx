@@ -24,7 +24,6 @@ export interface StatsCardsSectionProps {
 }
 
 export function StatsCardsSection({ sessionRole, roleData }: StatsCardsSectionProps) {
-  console.log("StatsCardsSection roleData:", roleData.driver)
   const cards = []
 
   if (sessionRole === "DRIVER" && roleData.driver) {

@@ -28,7 +28,7 @@ export const LogisticsDashboard = ({
   sessionRole,
   data,
 }: LogisticsDashboardProps) => {
-   console.log("LogisticsDashboard driver:", data.driver) 
+   
   return (
     <div className="space-y-4 p-4">
       <h2 className="text-2xl font-bold">Pickup #{pickupId}</h2>
@@ -41,7 +41,7 @@ export const LogisticsDashboard = ({
           donor: data.donor,
           receiver: data.requester,
         }}
-      />
+      /> 
 
 
 

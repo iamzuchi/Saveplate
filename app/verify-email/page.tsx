@@ -1,4 +1,5 @@
-"use client"
+'use client'
+
 import { useSearchParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -37,3 +38,5 @@ export default function VerifyEmailPage() {
     </div>
   )
 }
+
+export const dynamic = 'force-dynamic'

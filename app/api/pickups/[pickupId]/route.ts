@@ -1,12 +1,9 @@
 import { getPickupData } from "@/lib/pickup";
 import { NextRequest } from "next/server";
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: Record<string, string> }
-) {
+export async function GET(req: NextRequest, context: any) {
   try {
-    const pickupId = params.pickupId;
+    const { pickupId } = context.params;
     const pickupData = await getPickupData(pickupId);
 
     return new Response(JSON.stringify(pickupData), { status: 200 });

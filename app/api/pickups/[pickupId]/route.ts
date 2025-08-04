@@ -3,10 +3,11 @@ import { NextRequest } from "next/server";
 
 export async function GET(
     req: NextRequest,
-    { params }: { params: { pickupId: string } }
+    context: { params: { pickupId: string } }
 ) {
     try {
-    const pickupData = await getPickupData(params.pickupId)
+     const { pickupId } = context.params;   
+    const pickupData = await getPickupData(pickupId);
 
     return new Response(JSON.stringify(pickupData), { status: 200 })
 } catch (error) {

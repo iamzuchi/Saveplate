@@ -5,7 +5,7 @@ export async function GET() {
     const activePickups = await prisma.pickup.findMany({
         where: {
             status: {
-                in: ["Pending", "Assigned", "Picked", "In Progress", "Delayed"] 
+                in: ["Pending", "Assigned", "Picked", "Delivered", "Delayed"] 
             },
         },
         include: {

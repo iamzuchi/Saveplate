@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { pickupId: string } }
+  { params }: { params: Record<string, string> }
 ) {
   try {
     const pickupId = params.pickupId;

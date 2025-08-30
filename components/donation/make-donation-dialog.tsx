@@ -90,6 +90,7 @@ export function MakeDonationDialog({ disabled }: { disabled?: boolean }) {
       toast.success("Donation created!")
       setOpen(false)
     } catch (err) {
+      console.error("Error creating donation:", err)
       toast.error("Failed to create donation.")
     } finally {
       setLoading(false)
@@ -99,7 +100,7 @@ export function MakeDonationDialog({ disabled }: { disabled?: boolean }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="default">+ Make Donation</Button>
+        <Button variant="default" disabled={disabled}>+ Make Donation</Button>
       </DialogTrigger>
 
       <DialogContent className="max-w-lg p-6 space-y-4">

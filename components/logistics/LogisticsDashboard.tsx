@@ -1,6 +1,7 @@
 
 import { DeliveryDetailsTable } from "./sections/DeliveryDetailsTable"
 import { DetailsCard } from "./sections/DetailsCard"
+import LocationTracker from "./sections/LocationTracker"
 import { MapSection } from "./sections/MapSection"
 import { StatsCardsSection } from "./sections/StatsCardsSection"
 
@@ -9,9 +10,9 @@ interface LogisticsDashboardProps {
   sessionRole: string
   data: any
   roleData: {
-    driver?: any  
-    donor?: any
-    receiver?: any
+    driver?: number
+    donor?: number
+    receiver?: number
   }
   // data: {
   //   pickup: any
@@ -28,7 +29,7 @@ export const LogisticsDashboard = ({
   sessionRole,
   data,
 }: LogisticsDashboardProps) => {
-   
+    
   return (
     <div className="space-y-4 p-4">
       <h2 className="text-2xl font-bold">Pickup #{pickupId}</h2>
@@ -45,9 +46,10 @@ export const LogisticsDashboard = ({
 
 
 
-      <MapSection />
+      <MapSection /> 
+      <LocationTracker />
 
-      <DeliveryDetailsTable pickup={data.pickup} />
+      <DeliveryDetailsTable pickup={data.pickup} sessionRole={sessionRole.toUpperCase() as "DRIVER" | "DONOR" | "RECEIVER"} />
 
       <DetailsCard
         sessionRole={sessionRole}

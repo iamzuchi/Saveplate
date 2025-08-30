@@ -12,6 +12,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import Link from "next/link"
+import { signIn } from "next-auth/react"
 
 const navigationItems = [
   { name: "Home", href: "#" },
@@ -47,12 +49,12 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center">
-            <a href="/" className="flex items-center space-x-2">
+            <Link href="/" className="flex items-center space-x-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Image src="/Saplogo.svg" alt="Logo" width={40} height={40} />
+                <Image src="/Saplogo.svg" alt="Logo" width={40} height={40} className="bg-white" />
               </div>
               <span className="text-xl font-bold">SAP</span>
-            </a>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
@@ -91,8 +93,8 @@ export function Navbar() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white" onClick={() => {
-            }}>Login</Button>
+            <Button className="bg-orange-500 hover:bg-orange-600 text-white" onClick={() => signIn("credentials", { callbackUrl: "/dashboard" })}>
+              Login</Button>
           </div>
 
           {/* Mobile Menu */}
@@ -143,8 +145,8 @@ export function Navbar() {
 
                   {/* Mobile CTA */}
                   <div className="border-t pt-6">
-                    <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white" onClick={() => setIsOpen(false)}>
-                      Join Us
+                    <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white" onClick={() => signIn("credentials", { callbackUrl: "/dashboard" })}>
+                       Login
                     </Button>
                   </div>
                 </div>

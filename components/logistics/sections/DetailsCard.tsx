@@ -1,6 +1,6 @@
 "use client"
 import Image from "next/image"
-import { BadgeInfoIcon, CarIcon, MailIcon, MapPinCheck, PhoneIcon, Store, StoreIcon, UserIcon } from "lucide-react"
+import { BadgeInfoIcon, CarIcon, MailIcon, MapPinCheck, PhoneIcon, StoreIcon, UserIcon } from "lucide-react"
 
 interface DetailsCardProps {
   sessionRole: string
@@ -49,7 +49,7 @@ export const DetailsCard = ({ sessionRole, donor, requester, driver }: DetailsCa
            <div className="space-y-3">
             <div className="flex items-center gap-4">
               <div className="w-20 h-20 rounded-full overflow-hidden border shadow">
-                <Image src={driver.imageUrl} alt={driver.name} width={80} height={80} className="object-cover" />
+                <Image src={driver.imageUrl || "/default-avatar.png"} alt={driver.name} width={80} height={80} className="object-cover" />
               </div>
               <div>
                 <p className="text-lg font-semibold">{driver.name}</p>
@@ -78,7 +78,7 @@ export const DetailsCard = ({ sessionRole, donor, requester, driver }: DetailsCa
            <div className="space-y-3">
             <div className="flex items-center gap-4">
               <div className="w-20 h-20 rounded-full overflow-hidden border shadow">
-                <Image src={driver.imageUrl} alt={driver.name} width={80} height={80} className="object-cover" />
+                <Image src={driver.imageUrl || "/default-avatar.png"} alt={driver.name} width={80} height={80} className="object-cover" />
               </div>
               <div>
                 <p className="text-lg font-semibold">{driver.name}</p>

@@ -26,6 +26,7 @@ export function InlineRating({ donationId, userId, onRated }: Props) {
       toast.success("Thanks for your rating!")
       onRated && onRated()
     } catch (err) {
+      console.error("Error rating donation:", err)
       toast.error("Failed to submit rating.")
     }
   }

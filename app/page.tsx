@@ -49,7 +49,7 @@ export default function Home() {
       <section className="py-20 px-6 text-center space-y-10">
         <h2 className="text-3xl font-bold">Watch How Save A Plate Works</h2>
         <div className="flex justify-center">
-          <div className="border-4 border-orange-500 rounded-lg overflow-hidden">
+          <div className="rounded-xl">
             <Image src="/how-it-works.png" alt="How it works" width={800} height={400} />
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12 px-6 space-y-8 text-center">
-        <Image src="/logo.png" alt="Logo" width={80} height={80} className="mx-auto" />
+        <Image src="/Saplogo.svg" alt="Logo" width={80} height={80} className="mx-auto bg-white" />
         <div className="space-y-4">
           <p>Address: 123 Community Street, Food City</p>
           <p>Email: contact@saveaplate.com | Phone: +234 800 123 4567</p>

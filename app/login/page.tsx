@@ -2,27 +2,60 @@
 
 import { signIn } from "next-auth/react"
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "next/navigation" // Import useRouter hook
 import Image from "next/image"
+import { toast } from "sonner"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const router = useRouter()
+  const router = useRouter() // Initialize the router to navigate programmatically
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault()
+const handleLogin = async (e: React.FormEvent) => {
+  e.preventDefault()
+
+  // Show loading toast
+  toast.loading("Logging in...")
+
+  try {
+    // Call signIn with credentials provider
     const res = await signIn("credentials", {
       email,
       password,
-      redirect: true,
-      callbackUrl: "/dashboard",
+      redirect: false, // Prevent NextAuth from automatically redirecting
     })
-  }
 
-  const handleGoogleLogin = () => {
-    signIn("google", { callbackUrl: "/dashboard" })
+    console.log("SignIn Response:", res) // Debugging log to check the response
+
+    // Check if login was successful
+    if (res?.ok) {
+      toast.success("Login successful!")
+
+      // Wait for session to be available
+      const checkSessionInterval = setInterval(async () => {
+        const sessionRes = await fetch("/api/auth/session")
+        const sessionData = await sessionRes.json()
+
+        if (sessionData?.user) {
+          clearInterval(checkSessionInterval)
+          router.push("/dashboard") // Redirect to dashboard after session is available
+        } else {
+          console.log("Session data not yet available")
+        }
+      }, 500) // Poll every 500ms to check if the session is available
+
+    } else {
+      toast.error(res?.error || "Login failed. Please try again.") // Show specific error from NextAuth
+    }
+  } catch (error) {
+    toast.error("An error occurred. Please try again.")
+    console.error("Login Error:", error)
   }
+}
+
+const handleGoogleLogin = () => {
+  signIn("google", { callbackUrl: "/dashboard" }) // Automatically redirects to /dashboard after Google login
+}
 
   return (
     <div className="flex h-screen">

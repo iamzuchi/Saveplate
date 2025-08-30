@@ -63,7 +63,7 @@ model User {
   donations         Donation[]
   ratings           Rating[]
   pickupsRequested  Pickup[]   @relation("Requester")
-  pickupsAssigned   Pickup[]   @relation("Driver")
+  pickupsAssigned   Pickup[]   @relation("AssignedPickups")
 
   accounts Account[]
   sessions Session[]
@@ -129,7 +129,7 @@ model Pickup {
   donationId  String
   requester   User     @relation("Requester", fields: [requesterId], references: [id])
   requesterId String
-  driver      User?    @relation("Driver", fields: [driverId], references: [id])
+  driver      User?    @relation("AssignedPickups", fields: [driverId], references: [id])
   driverId    String?
   assignedDriverId String? // For tracking the driver assigned to the pickup
   status      PickupStatus    // Pending, Assigned, Picked, Delivered

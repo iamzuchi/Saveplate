@@ -1,7 +1,6 @@
 "use client"
 
 import { GoogleMap, useJsApiLoader, Marker } from "@react-google-maps/api"
-import { useEffect, useState } from "react"
 
 type PickupMarker = {
   id: string

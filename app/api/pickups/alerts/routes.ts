@@ -5,7 +5,7 @@ export async function GET() {
   const alerts = await prisma.pickup.findMany({
     where: {
       OR: [
-        { status: "Delayed" },
+        { status: "Pending" },
         { status: "Assigned", createdAt: { lt: new Date(Date.now() - 2 * 3600000) } }, // 2 hours threshold
       ],
     },

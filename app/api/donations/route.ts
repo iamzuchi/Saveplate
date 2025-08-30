@@ -54,10 +54,12 @@ export async function GET(req: Request) {
     orderBy: {
       createdAt: "desc",
     },
-    where: {
-      expiryDate: { gt: new Date() },
-    },
+    // where: {
+    //   expiryDate: { gt: new Date() },
+    // },
   });
+
+  console.log("Fetched Donations:", donations); // Debugging log to check fetched donations
 
   return NextResponse.json(donations);
 } catch (error) {

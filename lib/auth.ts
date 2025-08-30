@@ -1,11 +1,11 @@
 import { PrismaAdapter } from "@next-auth/prisma-adapter"
 import { prisma } from "@/lib/prisma"
-import { NextAuthOptions, User } from "next-auth"
+import { NextAuthOptions } from "next-auth"
 import GoogleProvider from "next-auth/providers/google"
 import CredentialsProvider from "next-auth/providers/credentials"
 import { compare } from "bcrypt"
 import { JWT } from "next-auth/jwt"
-import { User as NextAuthUser, Session } from "next-auth"
+
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
@@ -58,24 +58,24 @@ export const authOptions: NextAuthOptions = {
         token.restaurantAddress = user.restaurantAddress;
       }
 
-      if (account && user) {
-        token.provider = account.provider;
-      }
+      // if (account && user) {
+      //   token.provider = account.provider;
+      // }
 
-      if (!token.emailVerified) {
-        const dbUser = await prisma.user.findUnique({
-          where: { email: token.email as string },
-        });
-        if (dbUser) {
-          token.role = dbUser.role;
-          token.phoneNumber = dbUser.phoneNumber;
-          token.age = dbUser.age;
-          token.restaurantName = dbUser.restaurantName;
-          token.restaurantAddress = dbUser.restaurantAddress;
-          token.emailVerified = dbUser.emailVerified?.toISOString() || null;
-          token.image = dbUser.image;
-        }
-      }
+      // if (!token.emailVerified) {
+      //   const dbUser = await prisma.user.findUnique({
+      //     where: { email: token.email as string },
+      //   });
+      //   if (dbUser) {
+      //     token.role = dbUser.role;
+      //     token.phoneNumber = dbUser.phoneNumber;
+      //     token.age = dbUser.age;
+      //     token.restaurantName = dbUser.restaurantName;
+      //     token.restaurantAddress = dbUser.restaurantAddress;
+      //     token.emailVerified = dbUser.emailVerified?.toISOString() || null;
+      //     token.image = dbUser.image;
+      //   }
+      // }
       return token;
     },
     async session({ session, token }) {
@@ -87,7 +87,7 @@ export const authOptions: NextAuthOptions = {
     session.user.restaurantName = token.restaurantName;
     session.user.restaurantAddress = token.restaurantAddress;
     session.user.emailVerified = token.emailVerified ?? null;
-    session.user.image = token.image;
+     session.user.image = token.image;
   }
       return session;
     },

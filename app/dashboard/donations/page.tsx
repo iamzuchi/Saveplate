@@ -5,8 +5,8 @@
 import { DonationCard } from "@/components/donation/get-donation-card"
 import { MakeDonationDialog } from "@/components/donation/make-donation-dialog"
 import MapView from "@/components/Map"
-import MapComponent from "@/components/Map"
-import { Button } from "@/components/ui/button"
+// import MapComponent from "@/components/Map"
+// import { Button } from "@/components/ui/button"
 import { useSession } from "next-auth/react"
 
 export default function MarketplacePage() {
@@ -20,6 +20,7 @@ export default function MarketplacePage() {
         </div>
 
         {/* Map + Donation Cards go here */}
+      
         <MapView />
 
         <div className="mt-8">

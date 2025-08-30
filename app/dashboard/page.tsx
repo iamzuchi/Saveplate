@@ -9,6 +9,7 @@ import GeneratedAvatar from "@/components/GeneratedAvatar"
 
 export default function DashboardPage() {
   const { data: session, status } = useSession()
+  console.log("Session Data:", session) // Debugging log to check session data
   const router = useRouter()
   const [loading, setLoading] = useState(false)
 

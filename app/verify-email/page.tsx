@@ -1,6 +1,5 @@
 import { Suspense } from "react"
-import VerifyEmailPage from "./Verify-email"
-
+import VerifyEmailPage from "./VerifyEmailClient"
 
 export const dynamic = 'force-dynamic'
 

@@ -15,6 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+ title: "Save A Plate",
+  description: "A platform to save dishes from going to waste by connecting donors with those in need.",
   title: "Save A Plate",
   description: "A platform to save dishes from going to waste by connecting donors with those in need.",
 };

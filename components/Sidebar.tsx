@@ -9,11 +9,12 @@ import { Dispatch, SetStateAction, useState } from "react"
 import { signOut } from "next-auth/react"
 
 interface SidebarProps {
-  open: boolean
-  setOpenAction: Dispatch<SetStateAction<boolean>>
+  open: boolean;
+  setOpenAction: Dispatch<SetStateAction<boolean>>;
+  setCategoryAction: Dispatch<SetStateAction<string>>;
 }
 
-export function Sidebar({ open, setOpenAction }: SidebarProps) {
+export function Sidebar({ open, setOpenAction, setCategoryAction }: SidebarProps) {
   const [showMarketDropdown, setShowMarketDropdown] = useState(false)
 
   return (
@@ -89,31 +90,19 @@ export function Sidebar({ open, setOpenAction }: SidebarProps) {
             <div className="ml-2 mt-2 rounded-lg bg-white/20 backdrop-blur-sm p-2 space-y-1 shadow-lg">
               {["Fruits", "Vegetables", "Baked Goods", "Drinks & Snacks", "Prepared Meals"].map(
                 (item) => (
-                  <Link
-                    key={item}
-                    href={`/dashboard/donations?category=${encodeURIComponent(item)}`}
-                  >
                     <Button
+                      key={item}
                       variant="ghost"
                       className="justify-start w-full text-white hover:bg-white hover:text-black hover:border hover:border-white"
+                      onClick={() => setCategoryAction(item)}
                     >
                       {item}
                     </Button>
-                  </Link>
                 )
               )}
             </div>
           )}
         </div>
-
-        <Link href="/dashboard/drivers">
-          <Button
-            variant="ghost"
-            className="justify-start text-white w-full hover:bg-white hover:text-black hover:border hover:border-white"
-          >
-            <Truck className="mr-2 h-5 w-5" /> Logistics
-          </Button>
-        </Link>
         <Link href="/dashboard/logistics">
           <Button
             variant="ghost"

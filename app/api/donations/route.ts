@@ -58,8 +58,7 @@ export async function GET(req: Request) {
     //   expiryDate: { gt: new Date() },
     // },
   });
-
-  console.log("Fetched Donations:", donations); // Debugging log to check fetched donations
+ // Debugging log to check fetched donations
 
   return NextResponse.json(donations);
 } catch (error) {

@@ -9,21 +9,19 @@ import GeneratedAvatar from "@/components/GeneratedAvatar"
 
 export default function DashboardPage() {
   const { data: session, status } = useSession()
-  console.log("Session Data:", session) // Debugging log to check session data
   const router = useRouter()
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    if (status === "unauthenticated") {
-      router.push("/login")
+    if (status === "loading") {
+      // Display a loading state while waiting for the session data
+      return;
     }
-  }, [status, router])
 
-  useEffect(() => {
-    if (session?.user && !session.user.emailVerified) {
-        toast.info("your email is not Verified")
+    if (status === "unauthenticated") {
+      router.push("/login"); // Redirect to login if the user is not authenticated
     }
-  }, [session])
+  }, [status, router]);
 
   const handleResendEmail = async () => {
     setLoading(true)

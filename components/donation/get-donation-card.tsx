@@ -25,6 +25,7 @@ type Donation = {
 
 export function DonationCard() {
   const [donations, setDonations] = useState<Donation[]>([])
+  const [loading, setLoading] = useState(false)
 
   const { data: session } = useSession()
 
@@ -52,11 +53,23 @@ const getTimeOfExpiration = (expiryDate: string) => {
   return formattedTime  // You can return this as needed
 }
 
+const deleteDonation = async (donationId: string) => {
+    setLoading(true)
+    try {
+      await axios.delete(`/api/donations/${donationId}`)
+      toast.success("Donation deleted successfully!")
+      setDonations(donations.filter((donation) => donation.id !== donationId))
+    } catch (err) {
+      toast.error("Failed to delete donation.")
+      console.error("Error deleting donation:", err)
+    } finally {
+      setLoading(false)
+    }
+  }
   // const hasRated = donations.ratings.some(rating => rating.userId === session?.user.id)
 
   const fetchDonations = async () => {
       const res = await axios.get("/api/donations")
-      console.log("Fetched Donations:", res.data); // Debugging log to check fetched donations
       setDonations(res.data)
     }
 
@@ -125,6 +138,18 @@ const getTimeOfExpiration = (expiryDate: string) => {
                 onClick={() => handlePickupRequest(donation.id)}
               >
                 Request Pickup
+              </Button>
+            )}
+
+            {/* Delete button for donors */}
+            {session?.user?.role === "DONOR" && (
+              <Button
+                className="mt-2 w-full bg-red-500"
+                variant="outline"
+                onClick={() => deleteDonation(donation.id)}
+                disabled={loading}
+              >
+                {loading ? "Deleting..." : "Delete Donation"}
               </Button>
             )}
           </CardContent>

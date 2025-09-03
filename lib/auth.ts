@@ -4,8 +4,6 @@ import { NextAuthOptions } from "next-auth"
 import GoogleProvider from "next-auth/providers/google"
 import CredentialsProvider from "next-auth/providers/credentials"
 import { compare } from "bcrypt"
-import { JWT } from "next-auth/jwt"
-
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
@@ -20,81 +18,68 @@ export const authOptions: NextAuthOptions = {
         email: { label: "Email", type: "text" },
         password: { label: "Password", type: "password" },
       },
-    async authorize(credentials) {
-      if (!credentials?.email || !credentials?.password) return null;
+      async authorize(credentials) {
+        if (!credentials?.email || !credentials?.password) return null
 
-      const user = await prisma.user.findUnique({
-        where: { email: credentials.email },
-      });
+        const user = await prisma.user.findUnique({
+          where: { email: credentials.email },
+        })
 
-      if (!user || !user.password) return null;
+        if (!user || !user.password) return null
 
-      const isValid = await compare(credentials.password, user.password);
-      if (!isValid) return null;
+        const isValid = await compare(credentials.password, user.password)
+        if (!isValid) return null
 
-      // Return a safe object matching NextAuth User type
-      return {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        emailVerified: user.emailVerified ? user.emailVerified.toISOString() : null,
-        restaurantName: user.restaurantName,
-        restaurantAddress: user.restaurantAddress, 
-      };
-    }
+        return {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          restaurantName: user.restaurantName,
+          restaurantAddress: user.restaurantAddress,
+          emailVerified: user.emailVerified ? user.emailVerified.toISOString() : null,
+          image: user.image,
+        }
+      },
     }),
   ],
   session: {
-    strategy: "jwt",
+    strategy: "jwt", // stateless sessions
   },
   callbacks: {
-    async jwt({ token, user, account }:{ token: JWT; user?: any; account?: any}) {
+    async jwt({ token, user }) {
+      // On login, attach user details to token
       if (user) {
-        token.sub = user.id;
-        token.role = user.role;
-        token.emailVerified = user.emailVerified;
-        token.restaurantName = user.restaurantName;
-        token.restaurantAddress = user.restaurantAddress;
+        token.sub = user.id
+        token.role = user.role
+        token.name = user.name
+        token.email = user.email
+        token.restaurantName = user.restaurantName
+        token.restaurantAddress = user.restaurantAddress
+        token.emailVerified = user.emailVerified
+      ? new Date(user.emailVerified).toISOString()
+      : null
+        token.image = user.image
       }
-
-      // if (account && user) {
-      //   token.provider = account.provider;
-      // }
-
-      // if (!token.emailVerified) {
-      //   const dbUser = await prisma.user.findUnique({
-      //     where: { email: token.email as string },
-      //   });
-      //   if (dbUser) {
-      //     token.role = dbUser.role;
-      //     token.phoneNumber = dbUser.phoneNumber;
-      //     token.age = dbUser.age;
-      //     token.restaurantName = dbUser.restaurantName;
-      //     token.restaurantAddress = dbUser.restaurantAddress;
-      //     token.emailVerified = dbUser.emailVerified?.toISOString() || null;
-      //     token.image = dbUser.image;
-      //   }
-      // }
-      return token;
+      return token
     },
     async session({ session, token }) {
+      // Attach token details into session
       if (session.user) {
-    session.user.id = token.sub;
-    session.user.name = token.name;
-    session.user.email = token.email;
-    session.user.role = token.role;
-    session.user.restaurantName = token.restaurantName;
-    session.user.restaurantAddress = token.restaurantAddress;
-    session.user.emailVerified = token.emailVerified ?? null;
-     session.user.image = token.image;
-  }
-      return session;
+        session.user.id = token.sub as string
+        session.user.role = token.role as string
+        session.user.name = token.name as string
+        session.user.email = token.email as string
+        session.user.restaurantName = token.restaurantName as string | null
+        session.user.restaurantAddress = token.restaurantAddress as string | null
+        session.user.emailVerified = token.emailVerified as string | null
+        session.user.image = token.image as string | null
+      }
+      return session
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
   pages: {
     signIn: "/login",
-    
   },
-};
+}

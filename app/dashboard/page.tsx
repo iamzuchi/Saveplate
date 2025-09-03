@@ -1,79 +1,58 @@
-"use client"
+// app/dashboard/page.tsx
+"use client";
 
-import { useSession } from "next-auth/react"
-import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
-import { toast } from "sonner"
-import axios from "axios"
-import GeneratedAvatar from "@/components/GeneratedAvatar"
+import { useSession } from "next-auth/react";
+import { useState } from "react";
+import GeneratedAvatar from "@/components/GeneratedAvatar";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import axios from "axios";
 
 export default function DashboardPage() {
-  const { data: session, status } = useSession()
-  const router = useRouter()
-  const [loading, setLoading] = useState(false)
+  const { data: session } = useSession();
 
-  useEffect(() => {
-    if (status === "loading") {
-      // Display a loading state while waiting for the session data
-      return;
-    }
+  if (session?.user) {
+  console.log(session.user.id)
+  console.log(session.user.role)
+  console.log(session.user.restaurantName)
+}
 
-    if (status === "unauthenticated") {
-      router.push("/login"); // Redirect to login if the user is not authenticated
-    }
-  }, [status, router]);
+  const [loading, setLoading] = useState(false);
 
   const handleResendEmail = async () => {
-    setLoading(true)
+    setLoading(true);
     try {
       const res = await axios.post("/api/resend-verification", {
         email: session?.user?.email,
-      })
-      toast.success(res.data.message)
+      });
+      toast.success(res.data.message);
     } catch (err: any) {
-      toast.error(err.response?.data?.error || "Error resending email.")
+      toast.error(err.response?.data?.error || "Error resending email.");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
-
-
-  if (status === "loading") {
-    return <div className="flex items-center justify-center h-screen">Loading...</div>
-  }
-
-  if (!session?.user) return null
+  };
 
   return (
     <div className="p-6 space-y-8">
       <h1 className="text-3xl font-bold">Welcome to SavePlate, {session?.user?.name}</h1>
       <GeneratedAvatar name={session?.user?.name || "SP"} size={36} />
 
-
       <div className="rounded-xl border p-4 bg-white shadow space-y-4">
         <h2 className="text-xl font-semibold">Account Info</h2>
         <p><strong>Email:</strong> {session?.user?.email}</p>
         <p><strong>Role:</strong> {session?.user?.role}</p>
         <p>
-          <strong>Email Verified:</strong>{" "}
+          <strong>Email Verified:</strong> 
           {session?.user?.emailVerified ? "Yes ✅" : "No ❌"}
         </p>
 
         {!session?.user?.emailVerified && (
-          <button
-            onClick={handleResendEmail}
-            disabled={loading}
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-          >
+          <Button onClick={handleResendEmail} disabled={loading} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
             {loading ? "Sending..." : "Resend Verification Email"}
-          </button>
+          </Button>
         )}
       </div>
-
-      <div className="rounded-xl border p-4 bg-white shadow space-y-4">
-        <h2 className="text-xl font-semibold">Recent Activity</h2>
-        <p>No recent activity yet.</p>
-      </div>
     </div>
-  )
+  );
 }

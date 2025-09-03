@@ -66,14 +66,14 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       // Attach token details into session
       if (session.user) {
-        session.user.id = token.sub as string
-        session.user.role = token.role as string
-        session.user.name = token.name as string
-        session.user.email = token.email as string
-        session.user.restaurantName = token.restaurantName as string | null
-        session.user.restaurantAddress = token.restaurantAddress as string | null
-        session.user.emailVerified = token.emailVerified as string | null
-        session.user.image = token.image as string | null
+        session.user.id = token.sub!
+        session.user.role = token.role!
+        session.user.name = token.name ?? null
+        session.user.email = token.email ?? null
+        session.user.restaurantName = token.restaurantName ?? null
+        session.user.restaurantAddress = token.restaurantAddress ?? null
+        session.user.emailVerified = token.emailVerified ?? null
+        session.user.image = token.image ?? null
       }
       return session
     },

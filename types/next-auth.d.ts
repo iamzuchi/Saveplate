@@ -1,20 +1,21 @@
-import NextAuth, { DefaultSession } from "next-auth"
+import NextAuth, { DefaultSession, DefaultUser } from "next-auth"
+import { JWT } from "next-auth/jwt"
 
 declare module "next-auth" {
   interface Session {
      user: {
        id: string
       role: string
-      emailVerified: string | null
+      emailVerified?: string | null
       restaurantName?: string | null
       restaurantAddress?: string | null
     } & DefaultSession["user"]
   }
 
-  interface User {
+  interface User extends DefaultUser {
      id: string
     role: string
-    emailVerified: string | null
+    emailVerified?: string | null
     restaurantName?: string | null
     restaurantAddress?: string | null
   }
@@ -22,8 +23,8 @@ declare module "next-auth" {
 
 declare module "next-auth/jwt" {
   interface JWT {
-    sub: string
-    role: string
+    sub?: string
+    role?: string
     phoneNumber?: string | null
     age?: number | null
     restaurantName?: string | null

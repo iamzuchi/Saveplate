@@ -1,58 +1,44 @@
 // app/dashboard/page.tsx
-"use client";
+"use client"
 
-import { useSession } from "next-auth/react";
-import { useState } from "react";
-import GeneratedAvatar from "@/components/GeneratedAvatar";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import axios from "axios";
+import DonorDashboard from "@/components/dashboards/donor/DonorDashboard"
+import DriverDashboard from "@/components/dashboards/driver/DriverDashboard"
+import ReceiverDashboard from "@/components/dashboards/receiver/ReceiverDashboard"
+
+import { useSession } from "next-auth/react"
+import Link from "next/link"
 
 export default function DashboardPage() {
-  const { data: session } = useSession();
+  // const [role, setRole] = useState<"donor" | "driver" | "receiver">("donor")
+  const { data: session } =  useSession()
 
-  if (session?.user) {
-  console.log(session.user.id)
-  console.log(session.user.role)
-  console.log(session.user.restaurantName)
-}
+  if (!session?.user) {
+     return (
+      <div className="flex flex-col items-center justify-center min-h-screen text-center">
+        <p className="text-lg text-gray-700 mb-4">
+          Please <Link href="/login" className="text-orange-600 underline">log in</Link> to view your dashboard.
+        </p>
+      </div>
+    )
+  }
 
-  const [loading, setLoading] = useState(false);
-
-  const handleResendEmail = async () => {
-    setLoading(true);
-    try {
-      const res = await axios.post("/api/resend-verification", {
-        email: session?.user?.email,
-      });
-      toast.success(res.data.message);
-    } catch (err: any) {
-      toast.error(err.response?.data?.error || "Error resending email.");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { id: userId, role, name} = session.user
+  const roleLower = session.user.role.toLowerCase()
 
   return (
-    <div className="p-6 space-y-8">
-      <h1 className="text-3xl font-bold">Welcome to SavePlate, {session?.user?.name}</h1>
-      <GeneratedAvatar name={session?.user?.name || "SP"} size={36} />
-
-      <div className="rounded-xl border p-4 bg-white shadow space-y-4">
-        <h2 className="text-xl font-semibold">Account Info</h2>
-        <p><strong>Email:</strong> {session?.user?.email}</p>
-        <p><strong>Role:</strong> {session?.user?.role}</p>
-        <p>
-          <strong>Email Verified:</strong> 
-          {session?.user?.emailVerified ? "Yes ✅" : "No ❌"}
+    <div className="min-h-screen bg-orange-50">
+      <header className="border-b bg-orange-100 px-6 py-4 flex justify-between items-center">
+        <h1 className="text-2xl font-bold text-orange-600">SavePlate Dashboard</h1>
+        <p className="text-sm text-gray-700">
+          Welcome, <span className="font-semibold">{name}</span> 👋
         </p>
+      </header>
 
-        {!session?.user?.emailVerified && (
-          <Button onClick={handleResendEmail} disabled={loading} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-            {loading ? "Sending..." : "Resend Verification Email"}
-          </Button>
-        )}
-      </div>
+      <main className="container mx-auto px-6 py-8">
+        {roleLower === "donor" && <DonorDashboard userId={userId} />}
+        {roleLower === "driver" && <DriverDashboard />}
+        {roleLower === "receiver" && <ReceiverDashboard />}
+      </main>
     </div>
-  );
+  )
 }

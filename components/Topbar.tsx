@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import GeneratedAvatar from "./GeneratedAvatar"
 import { Input } from "./ui/input"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip"
 
 export function Topbar({ setSidebarOpenAction }: { setSidebarOpenAction: (open: boolean) => void }) {
   const { data: session } = useSession()
@@ -29,23 +30,32 @@ export function Topbar({ setSidebarOpenAction }: { setSidebarOpenAction: (open: 
       <div className="flex items-center gap-4">
         <Bell className="h-5 w-5 text-gray-600 cursor-pointer" />
 
-        {session?.user?.image ? (
-          <Image
-            src={session.user.image}
-            alt="Profile"
-            width={40}
-            height={4}
-            className="rounded-full cursor-pointer"
-            onClick={() => router.push("/dashboard/profile")}
-          />
-        ) : (
-          <div
-            onClick={() => router.push("/dashboard/profile")}
-            className="cursor-pointer"
-          >
-            <GeneratedAvatar name={session?.user?.name || "SP"} />
-          </div>
-        )}
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              {session?.user?.image ? (
+                <Image
+                  src={session.user.image}
+                  alt="Profile"
+                  width={40}
+                  height={40}
+                  className="rounded-full cursor-pointer"
+                  onClick={() => router.push("/dashboard/profile")}
+                />
+              ) : (
+                <div
+                  onClick={() => router.push("/dashboard/profile")}
+                  className="cursor-pointer"
+                >
+                  <GeneratedAvatar name={session?.user?.name || "SP"} />
+                </div>
+              )}
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              {session?.user?.name || "User"}
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       </div>
     </div>
   )

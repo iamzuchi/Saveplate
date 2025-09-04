@@ -40,32 +40,62 @@ export async function POST(req: Request) {
 }
 
 
+// export async function GET(req: Request) {
+//   try {
+//   const { searchParams } = new URL(req.url);
+  
+//   const donorId = searchParams.get("donorId");
+//   const lat = parseFloat(searchParams.get("lat") || "0");
+//   const lng = parseFloat(searchParams.get("lng") || "0");
+
+//   const donations = await prisma.donation.findMany({
+//     where: donorId ? { donorId } : {},
+//     include: {
+//       donor: true,
+//       ratings: true,
+//       pickups: true,
+//     },
+//     orderBy: {
+//       createdAt: "desc",
+//     },
+//     // where: {
+//     //   expiryDate: { gt: new Date() },
+//     // },
+//   });
+//  // Debugging log to check fetched donations
+
+//   return NextResponse.json(donations);
+// } catch (error) {
+//   console.error("Error fetching donations:", error);
+//   return NextResponse.json({ error: "Failed to fetch donations" }, { status: 500 });
+//   }
+// }
+
 export async function GET(req: Request) {
   try {
-  const { searchParams } = new URL(req.url);
-  const lat = parseFloat(searchParams.get("lat") || "0");
-  const lng = parseFloat(searchParams.get("lng") || "0");
+    const { searchParams } = new URL(req.url);
 
-  const donations = await prisma.donation.findMany({
-    include: {
-      donor: true,
-      ratings: true,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-    // where: {
-    //   expiryDate: { gt: new Date() },
-    // },
-  });
- // Debugging log to check fetched donations
+    const donorId = searchParams.get("donorId");
 
-  return NextResponse.json(donations);
-} catch (error) {
-  console.error("Error fetching donations:", error);
-  return NextResponse.json({ error: "Failed to fetch donations" }, { status: 500 });
+    const donations = await prisma.donation.findMany({
+      where: donorId ? { donorId } : {},
+      include: {
+        donor: true,
+        ratings: true,
+        pickups: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    return NextResponse.json(donations);
+  } catch (error) {
+    console.error("Error fetching donations:", error);
+    return NextResponse.json({ error: "Failed to fetch donations" }, { status: 500 });
   }
 }
+
 export async function DELETE(req: Request) {
   const session = await getServerSession(authOptions);
 

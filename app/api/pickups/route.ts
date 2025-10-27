@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { donationId } = await req.json()
-  const pickupCode = Math.random().toString(36).substring(2, 8).toUpperCase()
+  // const pickupCode = Math.random().toString(36).substring(2, 8).toUpperCase()
   if (!donationId) {
     return NextResponse.json({ error: "Donation ID required" }, { status: 400 })
   }

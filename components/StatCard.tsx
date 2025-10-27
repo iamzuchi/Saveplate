@@ -1,7 +1,7 @@
 // components/ui/StatCard.tsx
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card" 
 
 export default function StatCard({ title, value, icon: Icon, color, trend }: any) {
   return (

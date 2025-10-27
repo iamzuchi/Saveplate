@@ -18,8 +18,7 @@ import { signIn } from "next-auth/react"
 const navigationItems = [
   { name: "Home", href: "#" },
   { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Contact", href: "#contact" },
+  { name: "Our Services", href: "#services" },
 ]
 
 const loginOptions = [
@@ -72,11 +71,12 @@ export function Navbar() {
 
           {/* Desktop Login Dropdown */}
           <div className="hidden md:flex md:items-center md:space-x-4">
+            <Button className="bg-50 border-none hover:bg-orange-50 text-black" onClick={() => signIn("credentials", { callbackUrl: "/dashboard" })}>
+              Log in</Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="gap-2 bg-white border-gray-300 text-gray-700 hover:text-black hover:border-gray-400">
-                  Get Started
-                  <ChevronDownIcon className="h-4 w-4" />
+                  Join Us
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64">
@@ -93,8 +93,7 @@ export function Navbar() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white" onClick={() => signIn("credentials", { callbackUrl: "/dashboard" })}>
-              Login</Button>
+            
           </div>
 
           {/* Mobile Menu */}

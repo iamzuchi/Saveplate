@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { donationId } = await req.json()
-
+  const pickupCode = Math.random().toString(36).substring(2, 8).toUpperCase()
   if (!donationId) {
     return NextResponse.json({ error: "Donation ID required" }, { status: 400 })
   }
@@ -145,7 +145,7 @@ export async function PATCH(req: NextRequest) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
   const body = await req.json()
-  const { pickupId } = body
+  const { pickupId,  } = body
 
   try {
     const updatedPickup = await prisma.pickup.update({

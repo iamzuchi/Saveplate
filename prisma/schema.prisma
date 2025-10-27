@@ -135,7 +135,7 @@ model Pickup {
   status      PickupStatus    // Pending, Assigned, Picked, Delivered
   pickedAt      DateTime?
   deliveredAt   DateTime?
-  pickupCode    String   @unique
+  pickupCode    String?   @unique
   price         Float?  @default(0)
   distanceKm    Float?
   payment   Payment[]

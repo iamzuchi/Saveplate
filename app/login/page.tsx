@@ -79,58 +79,65 @@ export default function LoginPage() {
     <div className="flex h-screen bg-gray-50">
       {/* Left Illustration */}
       {isImageVisible && (
-      <div className="w-1/2 md:block bg-orange-500 flex items-center justify-center p-8">
+      <div className="w-1/2 bg-[#F7931E] flex items-center justify-center align-middle p-8">
         <Image
-          src="/saplogin.png"
+          src="/saplogin.svg"
           alt="Login illustration"
-          width={400}
-          height={400}
+          width={700}
+          height={700}
           className="rounded-lg"
         />
       </div>
       )}
 
       {/* Right Login Form */}
-      <div className="w-full md:w-1/2 flex flex-col justify-center p-6 md:p-10 bg-gray-50 shadow-lg rounded-xl md:rounded-none text-center">
-        <h2 className="text-4xl font-bold text-gray-800 mb-4 leading-tight">
+      <div className="w-full md:w-1/2 flex flex-col justify-center p-10 md:p-10 bg-gray-50 shadow-lg rounded-xl md:rounded-none text-center">
+        <h2 className="text-5xl font-bold text-gray-800 mb-4 leading-tight">
           Bridge the Gap Between <br />
-          <span className="text-orange-500">Waste and Want.</span>
+          <span className="text-[#F7931E]">Waste and Want.</span>
         </h2>
         <p className="text-gray-600 mb-6">
           Save A Plate connects people to rescue surplus food and feed those in need.
         </p>
+       <div
+       onClick={handleGoogleLogin}
+        className="rounded-3xl p-3 border-black-500 border-2 flex items-center justify-center gap-2 hover:bg-orange-300 " >
+       <Image src="/google.svg" alt="Google" width={20} height={20} />
+       <span>Sign in with Google</span>
+        </div>
 
-        <Button
-          onClick={handleGoogleLogin}
-          className="w-full border rounded-lg py-2 mb-4 flex items-center justify-center gap-2 hover:bg-orange-300 cursor-pointer"
-        >
-          <Image src="/google.svg" alt="Google" width={20} height={20} />
-          <span>Sign in with Google</span>
-        </Button>
-
-        <div className="text-center text-gray-500 mb-4">or</div>
+       <div className="flex items-center justify-center gap-4 my-6"> 
+          <div className="h-px w-full bg-gray-300"></div>
+          <p className="text-gray-500 whitespace-nowrap">or</p>
+          <div className="h-px w-full bg-gray-300"></div>
+        </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
-          <Input
-            type="email"
-            placeholder="Email address"
-            className="w-full border p-3 rounded"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+          <div >
+            <p className="text-left p-2">Email</p>
+            <Input
+              type="email"
+              className="w-full rounded-3xl p-6 border-black-500 border-2 flex items-center justify-center gap-2 "
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+          
+          
           <div className="relative">
+          <p className="text-left p-2">Password</p>
             <Input
               type={showPassword ? "text" : "password"}
               placeholder="Password"
-              className="w-full border p-3 rounded"
+              className="w-full rounded-3xl p-6 border-black-500 border-2 flex items-center justify-center gap-2"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
             <button
               type="button"
-              className="absolute right-3 top-1/2 transform -translate-y-1/2"
+              className="absolute right-6 top-16 transform -translate-y-1/2"
               onClick={() => setShowPassword(!showPassword)}
             >
               {showPassword ? (
@@ -150,17 +157,19 @@ export default function LoginPage() {
               Forgot password?
             </a>
           </div>
-
+          
+       
+        
           <Button
             type="submit"
-            className="w-full bg-orange-500 text-white p-3 rounded hover:bg-orange-600"
+            className="w-full bg-[#F7931E] text-white p-6 hover:bg-orange-600 rounded-3xl  border-black-500 border-2 flex items-center justify-center gap-2  " 
           >
             Sign In
           </Button>
 
           <p className="text-center text-sm text-gray-600">
             Don&apos;t have an account?{" "}
-            <a href="/signup" className="text-orange-500 font-medium">
+            <a href="/signup" className="text-black font-medium">
               Create free account
             </a>
           </p>

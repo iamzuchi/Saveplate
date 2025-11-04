@@ -27,15 +27,8 @@ export default function DashboardPage() {
   const roleLower = session.user.role.toLowerCase()
 
   return (
-    <div className="min-h-screen bg-orange-50">
-      <header className="border-b bg-orange-100 px-6 py-4 flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-orange-600">SavePlate Dashboard</h1>
-        <p className="text-sm text-gray-700">
-          Welcome, <span className="font-semibold">{name}</span> 👋
-        </p>
-      </header>
-
-      <main className="container mx-auto px-6 py-8">
+    <div className="min-h-screen bg-[#FFFAF5]">
+      <main className="p-6">
         {roleLower === "donor" && <DonorDashboard userId={userId} />}
         {roleLower === "driver" && <DriverDashboard />}
         {roleLower === "receiver" && <ReceiverDashboard />}

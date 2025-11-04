@@ -35,9 +35,12 @@ export async function POST(req: Request) {
       );
     }
 
+    // Normalize email to lowercase for case-insensitive storage
+    const normalizedEmail = email.toLowerCase().trim()
+
     // Check if email already exists
     const existingUser = await prisma.user.findUnique({
-      where: { email }
+      where: { email: normalizedEmail }
     });
     if (existingUser) {
       return NextResponse.json(
@@ -62,7 +65,7 @@ export async function POST(req: Request) {
     const user = await prisma.user.create({
       data: {
         name,
-        email,
+        email: normalizedEmail,
         password: hashedPassword,
         role: role.toUpperCase() as Role,
         phoneNumber,
@@ -81,13 +84,13 @@ export async function POST(req: Request) {
     const token = randomBytes(32).toString("hex")
     await prisma.verificationToken.create({
         data: {
-           identifier: email,
+           identifier: normalizedEmail,
            token,
            expires: new Date(Date.now() + 60 * 60 * 1000), // 1 hour
          },
    })
 
-       await sendVerificationEmail(email, token)
+       await sendVerificationEmail(normalizedEmail, token)
 
     return NextResponse.json(
       { message: "Registration successful.", user },

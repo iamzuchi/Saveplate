@@ -19,28 +19,51 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null
+        try {
+          if (!credentials?.email || !credentials?.password) {
+            console.error("Missing credentials: email or password not provided")
+            return null
+          }
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email },
-        })
+          // Normalize email to lowercase for case-insensitive lookup
+          const normalizedEmail = credentials.email.toLowerCase().trim()
 
-        if (!user || !user.password) return null
+          const user = await prisma.user.findUnique({
+            where: { email: normalizedEmail },
+          })
 
-        const isValid = await compare(credentials.password, user.password)
-        if (!isValid) return null
+          if (!user) {
+            console.error(`User not found: ${normalizedEmail}`)
+            return null
+          }
 
-        return {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-          restaurantName: user.restaurantName,
-          restaurantAddress: user.restaurantAddress,
-          emailVerified: user.emailVerified
-            ? user.emailVerified.toISOString()
-            : null,
-          image: user.image,
+          if (!user.password) {
+            console.error(`User ${normalizedEmail} has no password (OAuth-only user)`)
+            return null
+          }
+
+          const isValid = await compare(credentials.password, user.password)
+          if (!isValid) {
+            console.error(`Invalid password for user: ${normalizedEmail}`)
+            return null
+          }
+
+          console.log(`Successful login for user: ${normalizedEmail}`)
+          return {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            restaurantName: user.restaurantName,
+            restaurantAddress: user.restaurantAddress,
+            emailVerified: user.emailVerified
+              ? user.emailVerified.toISOString()
+              : null,
+            image: user.image,
+          }
+        } catch (error) {
+          console.error("Authentication error:", error)
+          return null
         }
       },
     }),

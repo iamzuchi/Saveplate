@@ -14,6 +14,7 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import Link from "next/link"
 import { signIn } from "next-auth/react"
+import { usePathname } from "next/navigation"
 
 const navigationItems = [
   { name: "Home", href: "#" },
@@ -41,6 +42,68 @@ const loginOptions = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false)
+  const [activeHash, setActiveHash] = React.useState("")
+  const pathname = usePathname()
+
+  React.useEffect(() => {
+    // Get initial hash
+    setActiveHash(window.location.hash)
+
+    // Update hash on navigation
+    const handleHashChange = () => {
+      setActiveHash(window.location.hash)
+    }
+
+    // Detect active section on scroll
+    const handleScroll = () => {
+      const sections = navigationItems
+        .filter((item) => item.href.startsWith("#") && item.href !== "#")
+        .map((item) => ({
+          id: item.href.substring(1),
+          href: item.href,
+        }))
+
+      let current = ""
+      const scrollPosition = window.scrollY + 200
+
+      sections.forEach((section) => {
+        const element = document.getElementById(section.id)
+        if (element) {
+          const offsetTop = element.offsetTop
+          if (scrollPosition >= offsetTop) {
+            current = section.href
+          }
+        }
+      })
+
+      // If scrolled to top, set home as active
+      if (scrollPosition < 300 && pathname === "/") {
+        current = "#"
+      }
+
+      if (current) {
+        setActiveHash(current)
+      }
+    }
+
+    window.addEventListener("hashchange", handleHashChange)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    
+    // Initial check
+    handleScroll()
+
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange)
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [pathname])
+
+  const isActive = (href: string) => {
+    if (href === "#") {
+      return pathname === "/" && activeHash === ""
+    }
+    return activeHash === href || (href.startsWith("#") && activeHash === href)
+  }
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-orange-50/95 shadow-sm">
@@ -58,15 +121,22 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex md:items-center md:space-x-12">
-            {navigationItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-sm font-medium text-gray-600 px-2 py-1 transition-colors hover:text-black"
-              >
-                {item.name}
-              </a>
-            ))}
+            {navigationItems.map((item) => {
+              const active = isActive(item.href)
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className={`text-sm font-medium px-2 py-1 transition-colors relative ${
+                    active
+                      ? "text-black after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-black"
+                      : "text-gray-600 hover:text-black"
+                  }`}
+                >
+                  {item.name}
+                </a>
+              )
+            })}
           </div>
 
           {/* Desktop Login Dropdown */}
@@ -112,16 +182,23 @@ export function Navbar() {
                 <div className="mt-6 flex flex-col space-y-6">
                   {/* Mobile Navigation Links */}
                   <div className="flex flex-col space-y-4">
-                    {navigationItems.map((item) => (
-                      <a
-                        key={item.name}
-                        href={item.href}
-                        className="text-lg font-medium text-muted-foreground transition-colors hover:text-foreground"
-                        onClick={() => setIsOpen(false)}
-                      >
-                        {item.name}
-                      </a>
-                    ))}
+                    {navigationItems.map((item) => {
+                      const active = isActive(item.href)
+                      return (
+                        <a
+                          key={item.name}
+                          href={item.href}
+                          className={`text-lg font-medium transition-colors relative ${
+                            active
+                              ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-black"
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                          onClick={() => setIsOpen(false)}
+                        >
+                          {item.name}
+                        </a>
+                      )
+                    })}
                   </div>
 
                   {/* Mobile Login Options */}

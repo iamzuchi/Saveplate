@@ -1,6 +1,6 @@
 "use client"
 
-import { Bell, Menu, Search } from "lucide-react"
+import { Bell, Menu, Search, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { useSession } from "next-auth/react"
@@ -14,21 +14,40 @@ export function Topbar({ setSidebarOpenAction }: { setSidebarOpenAction: (open: 
   const router = useRouter()
 
   return (
-    <div className="flex items-center justify-between px-6 py-4 border-b bg-white shadow-sm">
+    <div className="flex items-center justify-between px-6 py-4 border-b bg-[#FFFAF5] shadow-sm">
       <div className="flex items-center space-x-3">
         <Button variant="ghost" size="icon" onClick={() => setSidebarOpenAction(true)} className="md:hidden">
           <Menu className="h-5 w-5" />
         </Button>
-        <Search className="h-5 w-5 text-gray-600" />
-        <Input
-          type="text"
-          placeholder="Search..."
-          className="border rounded px-2 py-1 text-sm outline-none"
-        />
+        {/* <p className="text-sm text-gray-700">
+          Welcome, <span className="font-semibold">{session?.user?.name || "User"}</span> 👋
+        </p>*/}
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-600" />
+          <Input
+            type="text"
+            placeholder="Search donation"
+            className="border-none rounded pl-10 pr-2 py-1 text-sm outline-none bg-white"
+          />
+        </div>
       </div>
 
       <div className="flex items-center gap-4">
-        <Bell className="h-5 w-5 text-gray-600 cursor-pointer" />
+        {/* Envelope with badge */}
+        <div className="relative cursor-pointer">
+          <Mail className="h-5 w-5 text-gray-600" />
+          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+            2
+          </span>
+        </div>
+
+        {/* Bell with badge */}
+        <div className="relative cursor-pointer">
+          <Bell className="h-5 w-5 text-gray-600" />
+          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+            8
+          </span>
+        </div>
 
         <TooltipProvider>
           <Tooltip>

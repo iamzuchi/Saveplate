@@ -34,7 +34,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <div className="flex flex-col flex-1 bg-orange-50">
         <Toaster richColors position="top-right" />
         <Topbar setSidebarOpenAction={setSidebarOpen} />
-        <main className="p-6 overflow-auto">
+        <main className="overflow-auto">
           {/* Pass selectedCategory to the children components */}
           {children}
         </main>

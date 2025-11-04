@@ -140,92 +140,119 @@ export default function Home() {
   useOutsideClick(ref, () => setActive(null));
   
   return (
-    <main className=" mt-0 pt-0 outline-0">
+    <main className=" mt-0 pt-0 outline-0 bg-white">
 
       <Navbar />
       {/* Hero Section */}
-      <section className="py-12 px-6 text-center space-y-6 m-0 p-0 outline-0">
-        <h1 className="text-4xl font-semibold max-w-3xl mx-auto">
+      <section className="py-18 px-6 text-center space-y-6 m-0 p-0 outline-0">
+        <h1 className="text-5xl font-semibold max-w-3xl mx-auto">
           Together, We Can <span className="text-orange-400">End Food <br /> Waste</span> and <span className="text-orange-400">Fight Hunger</span>
         </h1> 
         <p className="text-gray-700 max-w-xl mx-auto">
           Good food gets wasted while many people go hungry. Save A Plate connects donors, drivers, and communities to rescue and deliver surplus food safely and fast.
         </p>
-        <span className="border border-r-black-500 rounded-2xl m-4 p-2">
+        <span className="border-y border-l-black-500 rounded-2xl m-4 p-3 ">
           <MapPin className="inline-block w-5 h-5 bg-black-500" />
           <input
             type="text"
-            placeholder="Enter your location"
+            placeholder="Enter your Location"
             className="border-none border-black-300 rounded-full pl-2 py-3"
           />
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full">Donate Now</Button>
+          <Button className="bg-[#F7931E] hover:bg-orange-600 text-white  px-8 py-6 rounded-full">Donate Now</Button>
         </span>
         <div className="outline-0 m-0 p-0 space-x-0 space-y-0">
-          <Image src="/Frame.png" alt="Food" width={200} height={100} className="w-full mt-0 z-10" />
+          <Image src="/Frame.svg" alt="Food" width={100} height={100} className="w-full mt-0 z-10" />
         </div>
       </section>
 
       {/* About Section */}
-      <section className="relative bg-gradient-to-br from-white to-gray-50 py-20 px-6">
+      <section id="about" className="relative bg-gradient-to-br from-white to-gray-50 py-20 px-6">
       <div className="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-        
-        {/* Left Bento Grid */}
-        <div className="grid grid-cols-2 gap-6 relative">
-  {/* Big Card 1 (no background, just image) */}
-  <motion.div
-    initial={{ opacity: 0, y: 40 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6 }}
-    viewport={{ once: true }}
-    className="overflow-hidden p-2 translate-y-4"
-  >
-    <img
-      src="/aboutus1.png"
-      alt="Donation Box"
-      className="w-full h-60 object-contain rounded-2xl shadow-lg"
-    />
-  </motion.div>
+  
+        <div className="grid grid-cols-2 gap-6">
+          <div className="flex flex-col gap-10 mt-20">
+            {/* Donation Box Image */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="bg-[#F7931E] rounded-2xl p-6 shadow-lg"
+            >
+              <img
+                src="/aboutus1.png"
+                alt="Donation Box"
+                className="w-full object-contain"
+              />
+            </motion.div>
 
-  {/* Big Card 2 (misaligned up, no background) */}
-  <motion.div
-    initial={{ opacity: 0, y: 40 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6, delay: 0.2 }}
-    viewport={{ once: true }}
-    className="overflow-hidden p-2 -translate-y-4"
-  >
-    <img
-      src="/aboutus2.png"
-      alt="World Map"
-      className="w-full h-60 object-contain rounded-2xl shadow-lg"
-    />
-  </motion.div>
+            {/* Best Ratings Card */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="bg-gray-100 rounded-xl shadow-lg p-4"
+            >
+              <p className="text-sm font-semibold text-gray-700 mb-2">Best Ratings</p>
+              <div className="flex gap-1 text-xl">
+                <span>😠</span>
+                <span>😢</span>
+                <span>😐</span>
+                <span>😊</span>
+                <span>🤩</span>
+              </div>
+            </motion.div>
+          </div>
 
-  {/* Floating Stats Card (top-right extreme, tilted) */}
-  <motion.div
-    initial={{ opacity: 0, x: 40 }}
-    whileInView={{ opacity: 1, x: 0, rotate: -3 }}
-    transition={{ duration: 0.6, delay: 0.3 }}
-    viewport={{ once: true }}
-    className="absolute top-0 right-0 bg-white rounded-xl shadow-lg p-4 w-40 rotate-3"
-  >
-    <h4 className="text-orange-500 font-bold text-lg">30,000+</h4>
-    <p className="text-xs text-gray-600">
-      Meals recovered in July 2025 with 5★ feedback
-    </p>
-  </motion.div>
+          {/* Grid 2: Stats Card + World Map Image */}
+          <div className="flex flex-col gap-10">
+            {/* Stats Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-xl shadow-lg p-4"
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <h4 className="text-[#F7931E] font-bold text-xl">30,000+</h4>
+                <span className="text-green-500">↑</span>
+              </div>
+              <p className="text-xs text-gray-600 mb-3">
+                Food rescued in July 2021 with 5-star feedback from grateful communities.
+              </p>
+              {/* Avatar rows */}
+              <div className="flex -space-x-1 mb-1">
+                {[1,2,3,4,5].map((i) => (
+                  <div key={i} className="w-6 h-6 bg-gray-300 rounded-full border-2 border-white"></div>
+                ))}
+              </div>
+              <div className="flex -space-x-1">
+                {[6,7,8,9,10].map((i) => (
+                  <div key={i} className="w-6 h-6 bg-gray-400 rounded-full border-2 border-white"></div>
+                ))}
+              </div>
+            </motion.div>
 
-  {/* Floating Ratings Card (bottom-left extreme, tilted) */}
-  <motion.div
-    initial={{ opacity: 0, x: -40 }}
-    whileInView={{ opacity: 1, x: 0, rotate: 3 }}
-    transition={{ duration: 0.6, delay: 0.4 }}
-    viewport={{ once: true }}
-    className="absolute bottom-0 left-0 bg-white rounded-xl shadow-lg p-3 w-28 text-center -rotate-3"
-  >
-    <p className="text-xs font-semibold text-gray-700">Best Ratings</p>
-  </motion.div>
-</div>
+            {/* World Map Image */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+              className="bg-[#F7931E] rounded-2xl p-6 shadow-lg relative"
+            >
+              {/* Connecting dotted line */}
+              <div className="absolute -left-6 top-1/2 w-6 h-0.5 border-t-2 border-dotted border-blue-300 opacity-50"></div>
+              <img
+                src="/aboutus2.png"
+                alt="World Map"
+                className="w-full object-contain"
+              />
+            </motion.div>
+          </div>
+        </div>
 
         {/* Right Content */}
         <motion.div
@@ -235,14 +262,14 @@ export default function Home() {
           viewport={{ once: true }}
           className="space-y-6"
         >
-          <h2 className="text-4xl font-semibold text-orange-500">ABOUT US</h2>
+          <h2 className="text-4xl font-bold text-[#F7931E] ">ABOUT US</h2>
           <p className="text-gray-700 leading-relaxed">
-            <span className="font-bold">Save A Plate</span> is a tech-powered platform that connects food 
+            <span className="font-bold text-lg">Save A Plate</span> is a tech-powered platform that connects food 
             donors, volunteer drivers, and communities in need. We recover 
             surplus food and deliver it safely and quickly to reduce waste and 
             fight hunger one plate at a time.
           </p>
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl shadow-md">
+          <Button className="bg-[#F7931E] hover:bg-orange-600 text-white  px-6 py-6 rounded-sm shadow-md">
             Explore More
           </Button>
         </motion.div>
@@ -250,11 +277,11 @@ export default function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section className="px-4 py-12 bg-gray-50">
+      <section id="services" className="px-4 py-12 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-2xl font-semibold text-orange-400 mb-4">Watch How Save A Plate Works</h2>
-            <p className="text-gray-600 text-pretty">
+            <h2 className="text-4xl font-semibold text-[#F7931E]  mb-4">Watch How Save A Plate Works</h2>
+            <p className="text-gray-600 text-pretty w-1/2 text-center mx-auto">
               See how we connect food donors, drivers, and communities to rescue and deliver surplus food safely and
               fast, safe, and with impact.
             </p>
@@ -280,15 +307,15 @@ export default function Home() {
                     </div>
                     <div className="w-12 h-16 bg-orange-600 rounded-full"></div>
                   </div>
-                  <div className="absolute bottom-2 left-2 w-8 h-8 bg-yellow-400 rounded-full"></div>
-                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-yellow-400 rounded-full"></div>
+                  <div className="absolute bottom-2 left-2 w-8 h-8 bg-[#FEF4E8] rounded-full"></div>
+                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-[#FEF4E8] rounded-full"></div>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="text-center mb-16">
-            <h3 className="text-lg text-orange-500 font-semibold mb-2 tracking-wider">S e r v i c e s</h3>
+            <h3 className="text-xl text-[#F7931E] font-semibold mb-2 tracking-wider">S e r v i c e s</h3>
             <h2 className="text-4xl font-semibold text-gray-900 mb-16">A Wide Range of Save A Plate Services</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               <div>
@@ -354,13 +381,13 @@ export default function Home() {
       <div className="container mx-auto max-w-6xl px-4 md:px-6">
         <div className="mb-10 text-center">
           <motion.h2
-            className="mb-4 text-3xl font-semibold text-orange-400 tracking-tight md:text-4xl"
+            className="mb-4 text-3xl font-semibold text-[#F7931E] tracking-tight md:text-4xl"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
             Frequently asked{' '}
-            <span className="bg-orange-400 bg-clip-text text-transparent font-semibold">
+            <span className="bg-[#F7931E] bg-clip-text text-transparent font-semibold">
               questions
             </span>
           </motion.h2>
@@ -454,7 +481,7 @@ export default function Home() {
             <p className="text-gray-600 mb-6">
               Can't find the answer you're looking for? Please chat to our friendly team.
             </p>
-            <Button className="bg-orange-400 hover:bg-orange-600 text-white px-6 rounded-md">Get in touch</Button>
+            <Button className="bg-[#F7931E] hover:bg-orange-600 text-white px-6 rounded-md">Get in touch</Button>
           </div>
       </div>
     </section>
@@ -536,7 +563,7 @@ export default function Home() {
                   placeholder="Enter your email address"
                   className="bg-zinc-800 border-gray-700 text-white placeholder-gray-400 mb-2"
                 />
-                <Button className="bg-orange-500 hover:bg-orange-600 text-white px-4 rounded-lg w-full">Subscribe Now</Button>
+                <Button className="bg-[#F7931E] hover:bg-orange-600 text-white px-4 rounded-lg w-full">Subscribe Now</Button>
               </div>
             </div>
           </div>

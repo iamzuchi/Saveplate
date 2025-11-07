@@ -133,7 +133,7 @@ const deleteDonation = async (donationId: string) => {
             {/* Request Pickup button */}
             {session?.user?.role === "RECEIVER" && (
               <Button
-                className="mt-2 w-full bg-orange-500"
+                className="mt-2 w-full bg-[#F7931E]"
                 variant="outline"
                 onClick={() => handlePickupRequest(donation.id)}
               >

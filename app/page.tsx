@@ -160,7 +160,7 @@ export default function Home() {
           />
           <Button className="bg-[#F7931E] hover:bg-orange-600 text-white  px-8 py-6 rounded-full">Donate Now</Button>
         </span>
-        <div className="outline-0 m-0 p-0 space-x-0 space-y-0 sm:h-[100px] lg:h-[650px]">
+        <div className="outline-0 m-0 p-0 space-x-0 space-y-0 sm:h-[100px] lg:h-[600px]">
           <Image src="/Frame.svg" alt="Food" width={100} height={50} className="w-full mt-0 z-10" />
         </div>
       </section>

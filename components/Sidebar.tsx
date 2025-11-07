@@ -28,7 +28,7 @@ export function Sidebar({ open, setOpenAction, setCategoryAction }: SidebarProps
         backgroundPosition: "center",
       }}
     >
-      <div className="flex justify-between items-center">
+      <div className="flex gap-x-4 items-center">
         <Image
           src="/Saplogo.svg"
           alt="Save A Plate Logo"
@@ -50,13 +50,13 @@ export function Sidebar({ open, setOpenAction, setCategoryAction }: SidebarProps
       <Separator className="bg-orange-400" />
 
       {/* Sidebar links */}
-      <div className="flex flex-col flex-grow space-y-4">
+      <div className="flex flex-col flex-grow space-y-3">
         <Link href="/dashboard">
           <Button
             variant="ghost"
-            className="justify-start text-white w-full hover:bg-white hover:text-black hover:border hover:border-white"
+            className="justify-start text-white w-full hover:bg-white hover:text-black hover:border hover:border-white font-normal text-xl rounded-2xl p-5"
           >
-            <LayoutGrid className="mr-2 h-5 w-5" /> Dashboard
+            <LayoutGrid className="mr-2 h-5 w-5" />Dasboard
           </Button>
         </Link>
 
@@ -65,7 +65,7 @@ export function Sidebar({ open, setOpenAction, setCategoryAction }: SidebarProps
             <Link href="/dashboard/donations" className="w-full">
               <Button
                 variant="ghost"
-                className="flex items-center justify-start w-full text-white hover:bg-white hover:text-black hover:border hover:border-white"
+                className="flex items-center justify-start w-full  font-normal text-xl text-white hover:bg-white hover:text-black hover:border hover:border-white rounded-2xl p-5"
               >
                 <Store className="mr-2 h-5 w-5" />
                 Marketplace
@@ -76,10 +76,10 @@ export function Sidebar({ open, setOpenAction, setCategoryAction }: SidebarProps
               variant="ghost"
               size="icon"
               onClick={() => setShowMarketDropdown(!showMarketDropdown)}
-              className="text-white hover:bg-white hover:text-black hover:border hover:border-white"
+              className="text-white hover:bg-white  font-normal text-xl hover:text-black hover:border hover:border-white rounded-lg "
             >
               <ChevronDown
-                className={`h-5 w-5 transition-transform ${
+                className={`h-5 w-5 transition-transform  ${
                   showMarketDropdown ? "rotate-180" : ""
                 }`}
               />
@@ -87,13 +87,13 @@ export function Sidebar({ open, setOpenAction, setCategoryAction }: SidebarProps
           </div>
 
           {showMarketDropdown && (
-            <div className="ml-2 mt-2 rounded-lg bg-white/20 backdrop-blur-sm p-2 space-y-1 shadow-lg">
+            <div className="ml-2 mt-2 rounded-3xl bg-white/40 backdrop-blur-sm p-2 space-y-1 shadow-lg">
               {["Fruits", "Vegetables", "Baked Goods", "Drinks & Snacks", "Prepared Meals"].map(
                 (item) => (
                     <Button
                       key={item}
                       variant="ghost"
-                      className="justify-start w-full text-white hover:bg-white hover:text-black hover:border hover:border-white"
+                      className="justify-start w-full text-black  font-normal text-xl hover:bg-white hover:text-black hover:border hover:border-white rounded-xl"
                       onClick={() => setCategoryAction(item)}
                     >
                       {item}
@@ -106,7 +106,7 @@ export function Sidebar({ open, setOpenAction, setCategoryAction }: SidebarProps
         <Link href="/dashboard/logistics">
           <Button
             variant="ghost"
-            className="justify-start text-white w-full hover:bg-white hover:text-black hover:border hover:border-white"
+            className="justify-start text-white w-full hover:bg-white hover:text-black hover:border  font-normal text-xl hover:border-white rounded-2xl p-5"
           >
             <Truck className="mr-2 h-5 w-5" /> Logistics
           </Button>
@@ -117,7 +117,7 @@ export function Sidebar({ open, setOpenAction, setCategoryAction }: SidebarProps
       <Button
         variant="ghost"
         onClick={() => signOut({ callbackUrl: "/" })}
-        className="justify-start text-white w-full hover:bg-white hover:text-black hover:border hover:border-white"
+        className="justify-start text-white w-full hover:bg-white hover:text-black hover:border  font-normal text-xl hover:border-white rounded-2xl p-5"
       >
         <LogOut className="mr-2 h-5 w-5" /> Logout
       </Button>

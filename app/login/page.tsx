@@ -129,7 +129,6 @@ export default function LoginPage() {
           <p className="text-left p-2">Password</p>
             <Input
               type={showPassword ? "text" : "password"}
-              placeholder="Password"
               className="w-full rounded-3xl p-6 border-black-500 border-2 flex items-center justify-center gap-2"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
